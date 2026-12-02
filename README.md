@@ -1,75 +1,40 @@
-# password-strength-analyzer
-A Python-based tool that evaluates password strength and provides security recommendations.
-import string
-from getpass import getpass
+# Password Strength Analyzer
 
+## Overview
+A beginner-level Python cybersecurity project designed
+to evaluate password complexity and provide actionable
+security recommendations.
 
-def analyze_password(password):
-    score = 0
-    feedback = []
+## Features
+- Password length evaluation
+- Character diversity detection
+- Common password pattern detection
+- Password strength classification
+- Security improvement recommendations
+- Hidden password input
 
-    # Check password length
-    if len(password) >= 12:
-        score += 2
-    elif len(password) >= 8:
-        score += 1
-        feedback.append("Use at least 12 characters.")
-    else:
-        feedback.append("Password is too short.")
+## Technologies
+- Python 3
+- Python Standard Library
 
-    # Check character variety
-    checks = [
-        (any(c.isupper() for c in password),
-         "Add uppercase letters."),
-        (any(c.islower() for c in password),
-         "Add lowercase letters."),
-        (any(c.isdigit() for c in password),
-         "Add numbers."),
-        (any(c in string.punctuation for c in password),
-         "Add special characters.")
-    ]
+## Usage
+Run the following command in a terminal:
 
-    for passed, message in checks:
-        if passed:
-            score += 1
-        else:
-            feedback.append(message)
+    python password_analyzer.py
 
-    # Check for common passwords
-    common = ["password", "123456", "qwerty", "admin"]
+Enter a fictional sample password to receive an estimated
+strength rating and improvement recommendations.
 
-    if any(word in password.lower() for word in common):
-        score = max(0, score - 2)
-        feedback.append("Avoid common password patterns.")
+## Learning Objectives
+- Python functions and conditional logic
+- String manipulation
+- Authentication security fundamentals
+- Secure input handling
 
-    # Determine strength rating
-    if score <= 2:
-        strength = "Weak"
-    elif score <= 4:
-        strength = "Moderate"
-    elif score == 5:
-        strength = "Strong"
-    else:
-        strength = "Very Strong"
+## Limitations
+This educational tool uses rule-based scoring.
+It does not measure actual password cracking resistance
+or check compromised password databases.
 
-    return strength, feedback
-
-
-def main():
-    print("=== Password Strength Analyzer ===")
-    password = getpass("Enter a sample password: ")
-
-    strength, feedback = analyze_password(password)
-
-    print(f"\nEstimated strength: {strength}")
-
-    if feedback:
-        print("\nRecommendations:")
-        for item in feedback:
-            print(f"- {item}")
-    else:
-        print("All basic complexity checks passed.")
-
-
-if __name__ == "__main__":
-    main()
+## Development
+Developed as an AI-assisted cybersecurity learning project.
