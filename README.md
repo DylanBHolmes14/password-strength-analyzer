@@ -7,7 +7,7 @@ security recommendations.
 
 ## Features
 - Password length evaluation
-- Character diversity detection
+- Character diversity detection 
 - Common password pattern detection
 - Password strength classification
 - Security improvement recommendations
